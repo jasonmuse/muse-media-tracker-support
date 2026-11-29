@@ -7,9 +7,16 @@ branch root, and every page's canonical link names musemedia.app.
 
 - Support URL: `https://musemedia.app/`
 - Privacy Policy URL: `https://musemedia.app/privacy`
-- The old `muse-media-tracker-support.pages.dev` copy was uploaded by hand and nothing updates
-  it: it should forward everything to musemedia.app (a deployment holding only a `_redirects`
-  file with `/* https://musemedia.app/:splat 301`).
+- One address per page (Google Search Console, Nov 29: "Duplicate, Google chose different
+  canonical than user"): every page's canonical link names its musemedia.app address, and
+  `one-address.js` moves a visit to any other copy (GitHub Pages, the Worker's workers.dev
+  address, plain http) on to that address, keeping `?topic=` and `#section`. Links between the
+  pages use the clean addresses (`privacy`, not `privacy.html`); on musemedia.app the old `.html`
+  and trailing-slash addresses answer a permanent redirect (musemedia-site/build.mjs writes them).
+  `sitemap.xml` lists the five pages and `robots.txt` names it.
+- The old `muse-media-tracker-support.pages.dev` copy was uploaded by hand, and each of its pages
+  named itself as the real one, which is how Google came to prefer it. Ship's Support pages step
+  now replaces it with a deployment holding only redirects to musemedia.app (301).
 - `app-ads.txt` authorizes the app's AdMob inventory; keep it at the site root.
 
 People reach Muse privately through `contact.html`. Its form posts to the Muse API Worker
